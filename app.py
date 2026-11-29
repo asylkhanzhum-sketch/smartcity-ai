@@ -37,8 +37,8 @@ if page == 'Новое обращение':
                     result = json.loads(response.text)
                     if not isinstance(result, dict) or not all(isinstance(result.get(k),str) for k in ['category','priority','reason','recommendation','draft']): raise ValueError('Invalid response')
                     st.session_state['result'] = (result,address,description,uuid.uuid4().hex[:12])
-            except Exception:
-                st.error('Не удалось получить ответ ИИ. Проверьте API-ключ, доступность модели и лимиты API в настройках сервиса.')
+            except Exception as e:
+               st.warning(f"Ошибка: {type(e).__name__}, код: {getattr(e, 'code', 'Unknown')}")
     if 'result' in st.session_state:
         r,a,d,ident = st.session_state['result']
         st.subheader('Результат анализа ИИ')
